@@ -1,0 +1,749 @@
+# Philips EP3347 smart coffee - ESP32-C3 board that sits between the display and the mainboard
+#
+# Pin map (see hardware/schematic.pdf):
+#   GPIO5  <- mainboard TX (via SN74LVC2G34 buffer)     GPIO6 -> mainboard RX (220R)
+#   GPIO3  <- display TX   (via SN74LVC2G34 buffer)     GPIO4 -> display RX   (220R)
+#   GPIO10 -> Q1/TPS22918 display power  (HIGH = display OFF)
+#   GPIO8  -> status LED (active LOW)    GPIO9 = BOOT button    GPIO7 = JST U1 (spare)
+#   GPIO18/19 = USB-C (native USB: flashing + logs)
+
+substitutions:
+  name: philips-coffee
+  friendly_name: Philips Coffee
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-c3-devkitm-1
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: components
+
+# Logs go over USB-C so both UARTs are free for the machine
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+
+api:
+  encryption:
+    key: !secret api_key
+  # don't reboot when Home Assistant is offline (default is every 15 min)
+  reboot_timeout: 0s
+  on_client_connected:
+    - lambda: 'philips_coffee_machine::record_event("Home Assistant connected (%s)", client_info.c_str());'
+  on_client_disconnected:
+    - lambda: 'philips_coffee_machine::record_event("Home Assistant disconnected");'
+
+ota:
+  - platform: esphome
+    encryption: {} # uses the api encryption key
+  - platform: web_server # firmware upload from the web pages
+
+# boots into safe mode (Wi-Fi + OTA only) if it keeps crashing
+safe_mode:
+
+wifi:
+  # Wi-Fi is set from the setup hotspot below
+  power_save_mode: none
+  # don't reboot when Wi-Fi is down either
+  reboot_timeout: 0s
+  on_connect:
+    - lambda: 'philips_coffee_machine::record_event("Wi-Fi connected");'
+  on_disconnect:
+    - lambda: 'philips_coffee_machine::record_event("Wi-Fi disconnected");'
+  # setup hotspot if Wi-Fi can't connect for 30 s
+  ap:
+    ssid: !secret ap_ssid
+    password: !secret ap_password
+    ap_timeout: 30s
+
+# setup page on the hotspot
+captive_portal:
+
+# web page at http://philips-coffee.local
+web_server:
+  port: 80
+  version: 3
+  auth: # protects the firmware upload on your home network
+    type: digest
+    username: !secret web_username
+    password: !secret web_password
+
+status_led:
+  pin:
+    number: GPIO8
+    inverted: true
+
+uart:
+  - id: uart_mainboard
+    rx_pin: GPIO5
+    tx_pin: GPIO6
+    baud_rate: 115200
+  - id: uart_display
+    rx_pin: GPIO3
+    tx_pin: GPIO4
+    baud_rate: 115200
+
+philips_coffee_machine:
+  id: philips
+  mainboard_uart: uart_mainboard
+  display_uart: uart_display
+  power_pin:
+    number: GPIO10
+    allow_other_uses: true # shared with the "Display Power" switch below
+  invert_power_pin: true # on this board GPIO10 HIGH turns the display OFF
+  # more repeats + longer display restart so power on is reliable
+  power_message_repetitions: 25
+  power_trip_delay: 1000ms # same as "Wake Display", which reliably restarts it
+  model: EP_3347
+  language: en-US
+
+text_sensor:
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: status
+    name: "Status"
+    # remember when it went Idle (for auto off)
+    on_value:
+      - lambda: |-
+          if (x == "Idle") {
+            if (id(idle_since) == 0) id(idle_since) = millis();
+          } else {
+            id(idle_since) = 0;
+          }
+  - platform: wifi_info
+    ip_address:
+      name: "IP Address"
+  # event log: one line per event (display on/off, buttons, restarts)
+  - platform: template
+    id: event_log
+    name: "Event Log"
+    icon: mdi:format-list-bulleted
+    entity_category: diagnostic
+    update_interval: never
+
+  # panel lights: off / dim / on / blink
+  - platform: template
+    id: led_espresso
+    name: "Light Espresso x1"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_espresso_x2
+    name: "Light Espresso x2"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_cappuccino
+    name: "Light Cappuccino"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_coffee
+    name: "Light Coffee x1"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_coffee_x2
+    name: "Light Coffee x2"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_latte
+    name: "Light Latte Macchiato"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_iced_coffee
+    name: "Light Iced Coffee x1"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_iced_coffee_x2
+    name: "Light Iced Coffee x2"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_hot_water
+    name: "Light Hot Water"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_strength_1
+    name: "Light Strength 1"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_strength_2
+    name: "Light Strength 2"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_strength_3
+    name: "Light Strength 3"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_ground_coffee
+    name: "Light Ground Coffee"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_size_1
+    name: "Light Cup Size 1"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_size_2
+    name: "Light Cup Size 2"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_size_3
+    name: "Light Cup Size 3"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_milk_1
+    name: "Light Milk 1"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_milk_2
+    name: "Light Milk 2"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_milk_3
+    name: "Light Milk 3"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_aqua_clean
+    name: "Light AquaClean"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_calc_clean
+    name: "Light Calc Clean"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_water_empty
+    name: "Light Water Tank"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_grounds
+    name: "Light Grounds Container"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_warning
+    name: "Light Warning"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: led_start
+    name: "Light Start"
+    icon: mdi:led-on
+    entity_category: diagnostic
+    update_interval: never
+
+switch:
+  # display 5V on/off (TPS22918)
+  - platform: gpio
+    id: display_power
+    name: "Display Power"
+    icon: mdi:monitor
+    restore_mode: ALWAYS_ON
+    on_turn_on:
+      - lambda: 'philips_coffee_machine::record_event("Display power switched ON");'
+    on_turn_off:
+      - lambda: 'philips_coffee_machine::record_event("Display power switched OFF");'
+    pin:
+      number: GPIO10
+      inverted: true
+      allow_other_uses: true
+  # power on is sent twice, 500 ms apart
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: power_switch
+    name: "Power"
+    icon: mdi:power
+    clean: false
+    power_on_repeat_delay: 500ms
+  # rinse or not when it turns on (also for the machine's own power button)
+  - platform: template
+    id: rinse_on_power
+    name: "Rinse at Power On"
+    icon: mdi:water-sync
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_turn_on:
+      - lambda: |-
+          id(power_switch)->set_cleaning(true);
+          id(philips).set_rinse_on_power(true);
+    on_turn_off:
+      - lambda: |-
+          id(power_switch)->set_cleaning(false);
+          id(philips).set_rinse_on_power(false);
+
+  # debug: log what the panel sends
+  - platform: template
+    name: "Log Panel Input"
+    id: log_panel_input
+    icon: mdi:math-log
+    entity_category: diagnostic
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - lambda: id(philips).set_log_display(true);
+    on_turn_off:
+      - lambda: id(philips).set_log_display(false);
+
+button:
+  # machine settings (machine must be off), like holding the button on the panel
+  - platform: template
+    name: "Open Setting Temperature"
+    icon: mdi:thermometer
+    entity_category: config
+    on_press:
+      - lambda: id(power_switch)->open_settings(4);
+  - platform: template
+    name: "Open Setting Water Hardness"
+    icon: mdi:water-opacity
+    entity_category: config
+    on_press:
+      - lambda: id(power_switch)->open_settings(5);
+  - platform: template
+    name: "Open Setting Factory Reset"
+    icon: mdi:restore
+    entity_category: config
+    on_press:
+      - lambda: id(power_switch)->open_settings(6);
+  - platform: template
+    name: "Open Setting Beeps"
+    icon: mdi:volume-high
+    entity_category: config
+    on_press:
+      - lambda: id(power_switch)->open_settings(7);
+  - platform: template
+    name: "Open Setting AquaClean Reminders"
+    icon: mdi:bell-ring
+    entity_category: config
+    on_press:
+      - lambda: id(power_switch)->open_settings(8);
+  - platform: template
+    name: "Open Setting Standby Time"
+    icon: mdi:timer-cog
+    entity_category: config
+    on_press:
+      - lambda: id(power_switch)->open_settings(9);
+  # these only select a drink, Start-Pause starts it
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: btn_select_espresso
+    action: SELECT_ESPRESSO
+    name: "Select Espresso"
+    icon: mdi:coffee
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: btn_select_coffee
+    action: SELECT_COFFEE
+    name: "Select Coffee"
+    icon: mdi:coffee
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: btn_select_iced_coffee
+    action: SELECT_ICED_COFFEE
+    name: "Select Iced Coffee"
+    icon: mdi:snowflake
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: btn_select_cappuccino
+    action: SELECT_CAPPUCCINO
+    name: "Select Cappuccino"
+    icon: mdi:coffee
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: btn_select_latte
+    action: SELECT_LATTE
+    name: "Select Latte Macchiato"
+    icon: mdi:glass-mug-variant
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: btn_select_hot_water
+    action: SELECT_HOT_WATER
+    name: "Select Hot Water"
+    icon: mdi:tea
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: btn_bean
+    action: BEAN
+    name: "Press Strength"
+    icon: mdi:seed
+  # hold strength = pre-ground
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: btn_bean_hold
+    action: BEAN
+    long_press: true
+    name: "Hold Strength"
+    icon: mdi:spoon-sugar
+  # pre-ground on/off in one tap
+  - platform: template
+    id: btn_toggle_preground
+    name: "Toggle Pre-ground"
+    icon: mdi:spoon-sugar
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(philips).led_state(9, true) != 0;  // ground-coffee light on'
+          then:
+            - button.press: btn_bean # back to beans
+          else:
+            - if:
+                condition:
+                  # only when a drink is selected
+                  lambda: 'return id(philips).led_state(9, false) != 0;'
+                then:
+                  - button.press: btn_bean_hold # switch to pre-ground
+                else:
+                  - logger.log: "Pre-ground: select a drink first"
+  # rinse now: turns off (if on) and back on with rinse
+  - platform: template
+    name: "Rinse Now"
+    icon: mdi:water-sync
+    on_press:
+      - script.execute: rinse_cycle
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: btn_size
+    action: SIZE
+    name: "Press Cup Size"
+    icon: mdi:cup
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: btn_milk
+    action: MILK
+    name: "Press Milk"
+    icon: mdi:cup-water
+  - platform: philips_coffee_machine
+    controller_id: philips
+    action: MAKE_ESPRESSO
+    name: "Make Espresso"
+    icon: mdi:coffee
+  - platform: philips_coffee_machine
+    controller_id: philips
+    action: MAKE_COFFEE
+    name: "Make Coffee"
+    icon: mdi:coffee
+  - platform: philips_coffee_machine
+    controller_id: philips
+    action: MAKE_CAPPUCCINO
+    name: "Make Cappuccino"
+    icon: mdi:coffee
+  - platform: philips_coffee_machine
+    controller_id: philips
+    action: MAKE_LATTE
+    name: "Make Latte Macchiato"
+    icon: mdi:glass-mug-variant
+  - platform: philips_coffee_machine
+    controller_id: philips
+    action: MAKE_ICED_COFFEE
+    name: "Make Iced Coffee"
+    icon: mdi:snowflake
+  - platform: philips_coffee_machine
+    controller_id: philips
+    action: MAKE_HOT_WATER
+    name: "Make Hot Water"
+    icon: mdi:tea
+  - platform: philips_coffee_machine
+    controller_id: philips
+    action: PLAY_PAUSE
+    name: "Start-Pause"
+    icon: mdi:play-pause
+  # maintenance (machine on): hold opens filter activation / descaling
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: btn_aquaclean_hold
+    action: AQUA_CLEAN
+    long_press: true
+    name: "Hold AquaClean"
+    icon: mdi:filter-cog
+    entity_category: config
+  - platform: philips_coffee_machine
+    controller_id: philips
+    id: btn_calc_clean_hold
+    action: CALC_CLEAN
+    long_press: true
+    name: "Hold Calc Clean"
+    icon: mdi:water-alert
+    entity_category: config
+  - platform: philips_coffee_machine
+    controller_id: philips
+    action: AQUA_CLEAN
+    name: "AquaClean"
+    icon: mdi:water-sync
+  - platform: philips_coffee_machine
+    controller_id: philips
+    action: CALC_CLEAN
+    name: "Calc Clean"
+    icon: mdi:water-check
+  - platform: restart
+    name: "Restart"
+    on_press:
+      - lambda: 'philips_coffee_machine::record_event("Restart button pressed");'
+  - platform: safe_mode
+    name: "Restart (Safe Mode)"
+  # restart the display if it stays dark
+  - platform: template
+    name: "Wake Display"
+    icon: mdi:monitor-shimmer
+    on_press:
+      - lambda: 'philips_coffee_machine::record_event("Wake Display pressed");'
+      - switch.turn_off: display_power
+      - delay: 1s
+      - switch.turn_on: display_power
+
+number:
+  - platform: philips_coffee_machine
+    type: bean
+    name: "Strength"
+    controller_id: philips
+    status_sensor_id: status
+  - platform: philips_coffee_machine
+    type: size
+    name: "Cup Size"
+    controller_id: philips
+    status_sensor_id: status
+  - platform: philips_coffee_machine
+    type: milk
+    name: "Milk"
+    controller_id: philips
+    status_sensor_id: status
+
+globals:
+  - id: set_temperature # -1 = not known yet
+    type: int
+    restore_value: true
+    initial_value: "-1"
+  - id: set_water_hardness # -1 = not known yet
+    type: int
+    restore_value: true
+    initial_value: "-1"
+  - id: set_beeps # -1 = not known yet
+    type: int
+    restore_value: true
+    initial_value: "-1"
+  - id: set_aquaclean_reminders # -1 = not known yet
+    type: int
+    restore_value: true
+    initial_value: "-1"
+  - id: set_standby_time # -1 = not known yet
+    type: int
+    restore_value: true
+    initial_value: "-1"
+  - id: idle_since # 0 = not idle
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+
+# auto off after this long idle
+select:
+  - platform: template
+    id: auto_off
+    name: "Auto Off"
+    icon: mdi:timer-cog-outline
+    optimistic: true
+    restore_value: true
+    options:
+      - "Stay on"
+      - "15 min"
+      - "30 min"
+      - "60 min"
+      - "180 min"
+    initial_option: "Stay on"
+
+script:
+  - id: rinse_cycle
+    mode: single
+    then:
+      - if:
+          condition:
+            switch.is_on: power_switch
+          then:
+            - logger.log: "Rinse now: powering off first"
+            - switch.turn_off: power_switch
+            - wait_until:
+                condition:
+                  switch.is_off: power_switch
+                timeout: 90s
+            - delay: 5s
+      - logger.log: "Rinse now: powering on with rinse"
+      - lambda: 'philips_coffee_machine::record_event("Rinse now: powering on with rinse");'
+      - lambda: id(power_switch)->set_cleaning(true);
+      - switch.turn_on: power_switch
+      # wait until both power on messages are sent
+      - delay: 3s
+      - lambda: id(power_switch)->set_cleaning(id(rinse_on_power).state);
+
+# timers
+interval:
+  # send event log lines to HA one at a time
+  - interval: 300ms
+    then:
+      - lambda: |-
+          if (!api::global_api_server->is_connected()) return;
+          std::string e;
+          if (philips_coffee_machine::pop_event(e)) id(event_log).publish_state(e);
+  # publish machine settings when they change
+  - interval: 1s
+    then:
+      - lambda: |-
+          struct S { uint8_t mode; int *store; template_::TemplateSensor *s; };
+          static const S settings[] = {
+            {4, &id(set_temperature), id(setting_temperature)},
+            {5, &id(set_water_hardness), id(setting_water_hardness)},
+            {7, &id(set_beeps), id(setting_beeps)},
+            {8, &id(set_aquaclean_reminders), id(setting_aquaclean_reminders)},
+            {9, &id(set_standby_time), id(setting_standby_time)}
+          };
+          static bool booted = false;
+          static uint32_t seen = 0;
+          if (booted && id(philips).settings_version() == seen) return;
+          seen = id(philips).settings_version();
+          for (const auto &x : settings) {
+            const int v = id(philips).setting_value(x.mode);
+            if (v >= 0 && v != *x.store) *x.store = v;
+            if (*x.store >= 0 && (!booted || !x.s->has_state() || x.s->state != *x.store))
+              x.s->publish_state(*x.store);
+          }
+          booted = true;
+  # auto off check
+  - interval: 10s
+    then:
+      - lambda: |-
+          if (!id(power_switch).state || id(idle_since) == 0) return;
+          // options (same times as the machine's own setting): Stay on / 15 / 30 / 60 / 180 min
+          static const uint32_t MINUTES[5] = {0, 15, 30, 60, 180};
+          auto idx = id(auto_off).active_index();
+          uint32_t minutes = (idx.has_value() && *idx < 5) ? MINUTES[*idx] : 0;
+          if (minutes == 0) return;  // Stay on
+          if (millis() - id(idle_since) >= minutes * 60000UL) {
+            ESP_LOGI("auto_off", "Idle for %u min - turning the machine off", (unsigned) minutes);
+            philips_coffee_machine::record_event("Auto off after %u min idle", (unsigned) minutes);
+            id(idle_since) = 0;
+            id(power_switch).turn_off();
+          }
+  - interval: 150ms
+    then:
+      - lambda: |-
+          static const char *const NAMES[4] = {"off", "dim", "on", "blink"};
+          struct Led { text_sensor::TextSensor *s; uint8_t byte; bool high; };
+          const Led leds[] = {
+            {id(led_espresso), 3, false},
+            {id(led_espresso_x2), 3, true},
+            {id(led_cappuccino), 4, false},
+            {id(led_coffee), 5, false},
+            {id(led_coffee_x2), 5, true},
+            {id(led_latte), 6, false},
+            {id(led_iced_coffee), 6, true},
+            {id(led_iced_coffee_x2), 7, false},
+            {id(led_hot_water), 7, true},
+            {id(led_strength_1), 9, false},
+            {id(led_strength_2), 8, true},
+            {id(led_strength_3), 8, false},
+            {id(led_ground_coffee), 9, true},
+            {id(led_size_1), 11, false},
+            {id(led_size_2), 10, true},
+            {id(led_size_3), 10, false},
+            {id(led_milk_1), 14, false},
+            {id(led_milk_2), 13, true},
+            {id(led_milk_3), 13, false},
+            {id(led_aqua_clean), 11, true},
+            {id(led_calc_clean), 12, true},
+            {id(led_water_empty), 14, true},
+            {id(led_grounds), 15, false},
+            {id(led_warning), 15, true},
+            {id(led_start), 16, false},
+          };
+          for (const auto &l : leds) {
+            const char *v = NAMES[id(philips).led_state(l.byte, l.high)];
+            if (!l.s->has_state() || l.s->state != v)
+              l.s->publish_state(v);
+          }
+
+sensor:
+  # machine settings as read from the panel
+  - platform: template
+    id: setting_temperature
+    name: "Setting Temperature"
+    icon: mdi:thermometer
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: setting_water_hardness
+    name: "Setting Water Hardness"
+    icon: mdi:water-opacity
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: setting_beeps
+    name: "Setting Beeps"
+    icon: mdi:volume-high
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: setting_aquaclean_reminders
+    name: "Setting AquaClean Reminders"
+    icon: mdi:bell-ring
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    id: setting_standby_time
+    name: "Setting Standby Time"
+    icon: mdi:timer-cog
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+  - platform: wifi_signal
+    name: "Wi-Fi Signal"
+    update_interval: 60s
+  - platform: uptime
+    name: "Uptime"

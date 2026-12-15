@@ -1,0 +1,15 @@
+Copyright (c) 2026 ICURSEDANGEL
+
+The hardware files (hardware/), the ESPHome config (firmware/philips-coffee.yaml) and the
+docs in this repo are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+
+You can copy, build and change it for yourself, as long as you give credit, don't use it
+commercially (no selling boards, kits or anything made from this) and share your changes
+under the same license.
+
+Full license: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+The component in firmware/components/philips_coffee_machine is based on
+ESPHome-Philips-Smart-Coffee by Till Fleisch and keeps its own license (see the LICENCE
+file in that folder).
