@@ -49,28 +49,20 @@ Do this first, on your desk, before it goes in the machine. You need [Python 3](
 
 ### secrets.yaml
 
-The commands below make a copy of `secrets.example.yaml` called `secrets.yaml`. Open it in a text
-editor, change the text between the quotes to your own values and save it. Keep the quotes.
-
-| Name | What to put |
-|---|---|
-| `api_key` | a random key, HA asks for it when you add the board. Copy one from the [ESPHome API page](https://esphome.io/components/api.html) or make one with `openssl rand -base64 32` |
-| `ap_ssid` | name of the setup hotspot, you can leave it |
-| `ap_password` | password for that hotspot, at least 8 characters |
-| `web_username` | login for the board's web page |
-| `web_password` | password for the board's web page |
-
-When you're done it looks something like this (use your own values):
+ESPHome keeps the passwords and keys in `secrets.yaml`, outside the main config. The steps below copy
+`secrets.example.yaml` to `secrets.yaml`. Open it, put your own values between the quotes and save.
+It ends up something like this:
 
 ```yaml
-api_key: "3q2+7wXyZ1aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456="
-ap_ssid: "Philips-Coffee-Setup"
-ap_password: "coffee1234"
-web_username: "admin"
+api_key: "3q2+7wXyZ1aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456="  # random key, HA asks for it
+ap_ssid: "Philips-Coffee-Setup"   # setup hotspot, you can leave the name
+ap_password: "coffee1234"         # at least 8 characters
+web_username: "admin"             # login for the board's web page
 web_password: "mypassword"
 ```
 
-Don't upload your `secrets.yaml` anywhere, it's already in `.gitignore`.
+You can get a random `api_key` from the [ESPHome API page](https://esphome.io/components/api.html).
+Don't upload your `secrets.yaml`, it's already in `.gitignore`.
 
 ### Steps
 
