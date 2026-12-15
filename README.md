@@ -43,23 +43,9 @@ Parts:
 | 9 | boot button |
 | 7 | spare 3 pin JST XH (3.3V, GPIO7, GND), not used yet. For adding a sensor, button or servo later |
 
-![Installed](photos/installed.jpg)
-
-## Wiring
-
-**Be careful, the machine can give a very nasty shock even after it's unplugged (learned that the
-hard way). Unplug it 30-40 minutes before you open it, and push the plugs into place with something
-plastic, not your fingers.**
-
-Opening the machine is at your own risk and will probably void the warranty.
-
-You need a second 8 pin Molex Picoflex ribbon cable (1.27 mm), the same kind as the one between the
-display and the mainboard. The connectors on the board are Molex Picoflex 90325-0008.
-
-Unplug the machine's cable from the mainboard and plug it into CN2 (display side). Then connect CN1 to
-the mainboard with the second cable. The board gets its power from the machine.
-
 ## Flashing
+
+Do this first, on your desk, before it goes in the machine.
 
 1. Install [ESPHome](https://esphome.io).
 2. Copy `firmware/secrets.example.yaml` to `firmware/secrets.yaml` and fill it in.
@@ -73,7 +59,25 @@ the mainboard with the second cable. The board gets its power from the machine.
 4. Connect to the `Philips-Coffee-Setup` hotspot from your phone and pick your Wi-Fi.
 5. HA should find it by itself. Add it and use the `api_key` from your secrets file.
 
-After that you can update it over Wi-Fi.
+After that you can update it over Wi-Fi, also once it's in the machine.
+
+## Installing
+
+**Be careful, the machine can give a very nasty shock even after it's unplugged (learned that the
+hard way). Unplug it 30-40 minutes before you open it, and push the plugs into place with something
+plastic, not your fingers.**
+
+Opening the machine is at your own risk and will probably void the warranty.
+
+You need a second 8 pin Molex Picoflex ribbon cable (1.27 mm), the same kind as the one between the
+display and the mainboard. The connectors on the board are Molex Picoflex 90325-0008.
+
+Unplug the machine's cable from the mainboard and plug it into CN2 (display side). Then connect CN1 to
+the mainboard with the second cable. The board gets its power from the machine.
+
+Close it up and plug the machine back in. It should show up in HA.
+
+![Installed](photos/installed.jpg)
 
 ## Button codes (EP3347)
 
