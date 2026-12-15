@@ -45,35 +45,13 @@ Parts:
 
 ## Flashing
 
-Do this first, on your desk, before it goes in the machine. You need [Python 3](https://www.python.org/downloads/).
+Do this first on your desk, before it goes in the machine. You need [Python 3](https://www.python.org/downloads/)
+(on Windows tick "Add python.exe to PATH" when you install it).
 
-### secrets.yaml
-
-ESPHome keeps the passwords and keys in `secrets.yaml`, outside the main config. The steps below copy
-`secrets.example.yaml` to `secrets.yaml`. Open it, put your own values between the quotes and save.
-It ends up something like this:
-
-```yaml
-api_key: "3q2+7wXyZ1aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456="  # random key, HA asks for it
-ap_ssid: "Philips-Coffee-Setup"   # setup hotspot, you can leave the name
-ap_password: "coffee1234"         # at least 8 characters
-web_username: "admin"             # login for the board's web page
-web_password: "mypassword"
-```
-
-To get an `api_key`, open the [ESPHome API page](https://esphome.io/components/api/#configuration-variables),
-go to Configuration Variables and copy the key under "If you need a key, you can use the key below".
-It's a new random one every time the page loads. Paste it between the quotes. The other values are
-just names and passwords you make up.
-
-Don't upload your `secrets.yaml`, it's already in `.gitignore`.
-
-### Steps
-
-Open a terminal in the repo folder, plug the board in with USB-C and follow the steps for your computer.
+Open a terminal in the repo folder, plug the board in with USB-C and set up ESPHome:
 
 <details>
-<summary>Mac</summary>
+<summary>Mac / Linux</summary>
 
 ```
 python3 -m venv venv
@@ -81,44 +59,12 @@ source venv/bin/activate
 pip install esphome
 cd firmware
 cp secrets.example.yaml secrets.yaml
-open -e secrets.yaml
-```
-
-Fill it in (see above), save, then:
-
-```
-esphome run philips-coffee.yaml
 ```
 
 </details>
 
 <details>
-<summary>Linux</summary>
-
-```
-python3 -m venv venv
-source venv/bin/activate
-pip install esphome
-cd firmware
-cp secrets.example.yaml secrets.yaml
-nano secrets.yaml
-```
-
-Fill it in (see above), save with Ctrl+O, Enter, Ctrl+X, then:
-
-```
-esphome run philips-coffee.yaml
-```
-
-If it can't open the USB port, run `sudo usermod -aG dialout $USER`, log out and back in, and try
-again.
-
-</details>
-
-<details>
-<summary>Windows</summary>
-
-When you install Python, tick "Add python.exe to PATH". Then in Command Prompt:
+<summary>Windows (Command Prompt)</summary>
 
 ```
 py -m venv venv
@@ -126,23 +72,36 @@ venv\Scripts\activate
 pip install esphome
 cd firmware
 copy secrets.example.yaml secrets.yaml
-notepad secrets.yaml
 ```
 
-Fill it in (see above), save, then:
+</details>
+
+ESPHome reads the passwords and keys from `secrets.yaml`. Open `firmware/secrets.yaml` in any text
+editor (TextEdit, Notepad, nano...) and put your own values between the quotes:
+
+```yaml
+api_key: "3q2+7wXyZ1aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456=" # random key, HA asks for it
+ap_ssid: "Philips-Coffee-Setup" # setup hotspot, you can leave the name
+ap_password: "coffee1234" # at least 8 characters
+web_username: "admin" # login for the board's web page
+web_password: "mypassword"
+```
+
+For the `api_key`, copy the random one on the [ESPHome API page](https://esphome.io/components/api/#configuration-variables)
+under Configuration Variables. The rest you make up. Don't upload your `secrets.yaml`, it's in `.gitignore`.
+
+Then flash it and pick the USB port when it asks:
 
 ```
 esphome run philips-coffee.yaml
 ```
 
-</details>
+On Linux, if it can't open the USB port, run `sudo usermod -aG dialout $USER`, log out and back in
+and try again.
 
-When it asks how to upload, pick the USB port. After it's flashed:
-
-1. Connect to the `Philips-Coffee-Setup` hotspot from your phone and pick your Wi-Fi.
-2. HA should find it by itself. Add it and use the `api_key` from your secrets file.
-
-After that you can update it over Wi-Fi, also once it's in the machine.
+Once it's flashed, connect to the `Philips-Coffee-Setup` hotspot from your phone and pick your Wi-Fi.
+HA should find the board by itself, add it with your `api_key`. After that you can update it over
+Wi-Fi, even when it's in the machine.
 
 ## Installing
 
