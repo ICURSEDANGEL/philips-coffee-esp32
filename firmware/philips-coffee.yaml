@@ -100,7 +100,7 @@ philips_coffee_machine:
   invert_power_pin: true # on this board GPIO10 HIGH turns the display OFF
   # more repeats + longer display restart so power on is reliable
   power_message_repetitions: 25
-  power_trip_delay: 1000ms # same as "Wake Display", which reliably restarts it
+  power_trip_delay: 1000ms # same as "Wake Display"
   model: EP_3347
   language: en-US
 
