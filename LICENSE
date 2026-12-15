@@ -4,4 +4,5 @@ Licensed under CC BY-NC-SA 4.0
 https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
 Except firmware/components/philips_coffee_machine, which is based on
-ESPHome-Philips-Smart-Coffee by Till Fleisch and keeps its own license.
+ESPHome-Philips-Smart-Coffee by Till Fleisch
+(https://github.com/TillFleisch/ESPHome-Philips-Smart-Coffee) and keeps its own license.

@@ -167,10 +167,11 @@ What the display sends to the mainboard:
 ## Credits
 
 The `philips_coffee_machine` component is based on
-[ESPHome-Philips-Smart-Coffee](https://github.com/TillFleisch/ESPHome-Philips-Smart-Coffee) by Till
-Fleisch. His board uses an ESP8266, which struggled to keep the display on for me, so I made this
-ESP32-C3 board and added the EP3347 and the extra stuff. It keeps its original license, see
-`firmware/components/philips_coffee_machine/LICENCE`.
+[ESPHome-Philips-Smart-Coffee](https://github.com/TillFleisch/ESPHome-Philips-Smart-Coffee) by
+[Till Fleisch](https://github.com/TillFleisch). His board uses an ESP8266, which struggled to keep the
+display on for me, so I made this ESP32-C3 board and added the EP3347 and the extra stuff (changes
+made in 2026). It keeps its original license, see
+[`LICENCE`](firmware/components/philips_coffee_machine/LICENCE).
 
 ## License
 
