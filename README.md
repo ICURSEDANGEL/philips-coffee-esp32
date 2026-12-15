@@ -47,17 +47,75 @@ Parts:
 
 Do this first, on your desk, before it goes in the machine.
 
-1. Install [ESPHome](https://esphome.io).
-2. Copy `firmware/secrets.example.yaml` to `firmware/secrets.yaml` and fill it in.
-3. Plug the board in with USB-C and run:
+You need [Python 3](https://www.python.org/downloads/). Open a terminal in the repo folder, plug the
+board in with USB-C and follow the steps for your computer:
 
-   ```
-   cd firmware
-   esphome run philips-coffee.yaml
-   ```
+<details>
+<summary>Mac</summary>
 
-4. Connect to the `Philips-Coffee-Setup` hotspot from your phone and pick your Wi-Fi.
-5. HA should find it by itself. Add it and use the `api_key` from your secrets file.
+```
+python3 -m venv venv
+source venv/bin/activate
+pip install esphome
+cd firmware
+cp secrets.example.yaml secrets.yaml
+```
+
+Fill in `secrets.yaml`, then:
+
+```
+esphome run philips-coffee.yaml
+```
+
+</details>
+
+<details>
+<summary>Linux</summary>
+
+```
+python3 -m venv venv
+source venv/bin/activate
+pip install esphome
+cd firmware
+cp secrets.example.yaml secrets.yaml
+```
+
+Fill in `secrets.yaml`, then:
+
+```
+esphome run philips-coffee.yaml
+```
+
+If it can't open the USB port, run `sudo usermod -aG dialout $USER`, log out and back in, and try
+again.
+
+</details>
+
+<details>
+<summary>Windows</summary>
+
+When you install Python, tick "Add python.exe to PATH". Then in Command Prompt:
+
+```
+py -m venv venv
+venv\Scripts\activate
+pip install esphome
+cd firmware
+copy secrets.example.yaml secrets.yaml
+```
+
+Fill in `secrets.yaml` (Notepad is fine), then:
+
+```
+esphome run philips-coffee.yaml
+```
+
+</details>
+
+When it asks how to upload, pick the USB port. After it's flashed:
+
+1. Connect to the `Philips-Coffee-Setup` hotspot from your phone and pick your Wi-Fi.
+2. HA should find it by itself. Add it and use the `api_key` from your secrets file.
 
 After that you can update it over Wi-Fi, also once it's in the machine.
 
