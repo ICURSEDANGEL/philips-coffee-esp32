@@ -145,6 +145,12 @@ What the display sends to the mainboard:
 - After turning it on from HA the display can take a few seconds to wake up, that's normal. It
   usually stays dark at first, so the firmware cuts its power for a second with the TPS22918 and
   keeps doing that until the display starts talking.
+- If the board can't connect to your Wi-Fi for 30 s it starts the `Philips-Coffee-Setup` hotspot
+  (password is your `ap_password`). Join it from your phone and a setup page opens (or go to
+  `192.168.4.1`), there you can pick a new Wi-Fi or upload firmware.
+- When it's on your Wi-Fi the board has its own page at `http://philips-coffee.local`, login with your
+  `web_username` and `web_password`. You can see the status, press buttons, read the logs and upload
+  firmware there, without HA.
 - ESPHome reboots every 15 min if HA is offline. I set `reboot_timeout: 0s` because the machine
   doesn't need HA to work.
 - I tried logging every message that goes through and it made the board too slow. The power button
