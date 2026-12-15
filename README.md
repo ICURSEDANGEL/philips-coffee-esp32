@@ -45,10 +45,25 @@ Parts:
 
 ## Flashing
 
-Do this first on your PC, before it goes in the machine. You need [Python 3](https://www.python.org/downloads/)
-(on Windows tick "Add python.exe to PATH" when you install it).
+Do this first on your PC, before it goes in the machine.
 
-Open a terminal in the repo folder, plug the board in with USB-C and set up ESPHome:
+1. In the `firmware` folder, make a copy of `secrets.example.yaml` and name it `secrets.yaml`. Open it
+   in Notepad or any code editor and put your own values between the quotes:
+
+```yaml
+api_key: "3q2+7wXyZ1aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456=" # random key, HA asks for it
+ap_ssid: "Philips-Coffee-Setup" # setup hotspot, you can leave the name
+ap_password: "coffee1234" # at least 8 characters
+web_username: "admin" # login for the board's web page
+web_password: "mypassword"
+```
+
+   For the `api_key`, copy the random one on the [ESPHome API page](https://esphome.io/components/api/#configuration-variables)
+   under Configuration Variables. The rest you make up. Don't upload your `secrets.yaml`, it's in
+   `.gitignore`.
+
+2. Install [Python 3](https://www.python.org/downloads/) (on Windows tick "Add python.exe to PATH").
+   Open a terminal in the repo folder, plug the board in with USB-C and run:
 
 <details>
 <summary>Mac / Linux</summary>
@@ -58,9 +73,11 @@ python3 -m venv venv
 source venv/bin/activate
 pip install esphome
 cd firmware
-cp secrets.example.yaml secrets.yaml
-open -e secrets.yaml     # Mac (on Linux: nano secrets.yaml)
+esphome run philips-coffee.yaml
 ```
+
+On Linux, if it can't open the USB port, run `sudo usermod -aG dialout $USER`, log out and back in
+and try again.
 
 </details>
 
@@ -72,38 +89,17 @@ py -m venv venv
 venv\Scripts\activate
 pip install esphome
 cd firmware
-copy secrets.example.yaml secrets.yaml
-notepad secrets.yaml
+esphome run philips-coffee.yaml
 ```
 
 </details>
 
-The last command opens `secrets.yaml`, that's where ESPHome reads the passwords and keys from. Put
-your own values between the quotes and save:
+   Pick the USB port when it asks.
 
-```yaml
-api_key: "3q2+7wXyZ1aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456=" # random key, HA asks for it
-ap_ssid: "Philips-Coffee-Setup" # setup hotspot, you can leave the name
-ap_password: "coffee1234" # at least 8 characters
-web_username: "admin" # login for the board's web page
-web_password: "mypassword"
-```
+3. Once it's flashed, connect to the `Philips-Coffee-Setup` hotspot from your phone and pick your
+   Wi-Fi. HA should find the board by itself, add it with your `api_key`.
 
-For the `api_key`, copy the random one on the [ESPHome API page](https://esphome.io/components/api/#configuration-variables)
-under Configuration Variables. The rest you make up. Don't upload your `secrets.yaml`, it's in `.gitignore`.
-
-Then flash it and pick the USB port when it asks:
-
-```
-esphome run philips-coffee.yaml
-```
-
-On Linux, if it can't open the USB port, run `sudo usermod -aG dialout $USER`, log out and back in
-and try again.
-
-Once it's flashed, connect to the `Philips-Coffee-Setup` hotspot from your phone and pick your Wi-Fi.
-HA should find the board by itself, add it with your `api_key`. After that you can update it over
-Wi-Fi, even when it's in the machine.
+After that you can update it over Wi-Fi, even when it's in the machine.
 
 ## Installing
 
