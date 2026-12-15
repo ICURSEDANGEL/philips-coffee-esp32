@@ -45,12 +45,12 @@ Parts:
 
 ## Flashing
 
-Do this first, on your desk, before it goes in the machine.
+Do this first, on your desk, before it goes in the machine. You need [Python 3](https://www.python.org/downloads/).
 
-You need [Python 3](https://www.python.org/downloads/). Open a terminal in the repo folder, plug the
-board in with USB-C and follow the steps for your computer.
+### secrets.yaml
 
-`secrets.yaml` has 5 things to fill in:
+The commands below make a copy of `secrets.example.yaml` called `secrets.yaml`. Open it in a text
+editor, change the text between the quotes to your own values and save it. Keep the quotes.
 
 | Name | What to put |
 |---|---|
@@ -59,6 +59,22 @@ board in with USB-C and follow the steps for your computer.
 | `ap_password` | password for that hotspot, at least 8 characters |
 | `web_username` | login for the board's web page |
 | `web_password` | password for the board's web page |
+
+When you're done it looks something like this (use your own values):
+
+```yaml
+api_key: "3q2+7wXyZ1aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456="
+ap_ssid: "Philips-Coffee-Setup"
+ap_password: "coffee1234"
+web_username: "admin"
+web_password: "mypassword"
+```
+
+Don't upload your `secrets.yaml` anywhere, it's already in `.gitignore`.
+
+### Steps
+
+Open a terminal in the repo folder, plug the board in with USB-C and follow the steps for your computer.
 
 <details>
 <summary>Mac</summary>
@@ -69,9 +85,10 @@ source venv/bin/activate
 pip install esphome
 cd firmware
 cp secrets.example.yaml secrets.yaml
+open -e secrets.yaml
 ```
 
-Fill in `secrets.yaml`, then:
+Fill it in (see above), save, then:
 
 ```
 esphome run philips-coffee.yaml
@@ -88,9 +105,10 @@ source venv/bin/activate
 pip install esphome
 cd firmware
 cp secrets.example.yaml secrets.yaml
+nano secrets.yaml
 ```
 
-Fill in `secrets.yaml`, then:
+Fill it in (see above), save with Ctrl+O, Enter, Ctrl+X, then:
 
 ```
 esphome run philips-coffee.yaml
@@ -112,9 +130,10 @@ venv\Scripts\activate
 pip install esphome
 cd firmware
 copy secrets.example.yaml secrets.yaml
+notepad secrets.yaml
 ```
 
-Fill in `secrets.yaml` (Notepad is fine), then:
+Fill it in (see above), save, then:
 
 ```
 esphome run philips-coffee.yaml
