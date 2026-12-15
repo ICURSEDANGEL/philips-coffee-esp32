@@ -45,7 +45,7 @@ Parts:
 
 ## Flashing
 
-Do this first on your desk, before it goes in the machine. You need [Python 3](https://www.python.org/downloads/)
+Do this first on your PC, before it goes in the machine. You need [Python 3](https://www.python.org/downloads/)
 (on Windows tick "Add python.exe to PATH" when you install it).
 
 Open a terminal in the repo folder, plug the board in with USB-C and set up ESPHome:
@@ -59,6 +59,7 @@ source venv/bin/activate
 pip install esphome
 cd firmware
 cp secrets.example.yaml secrets.yaml
+open -e secrets.yaml     # Mac (on Linux: nano secrets.yaml)
 ```
 
 </details>
@@ -72,12 +73,13 @@ venv\Scripts\activate
 pip install esphome
 cd firmware
 copy secrets.example.yaml secrets.yaml
+notepad secrets.yaml
 ```
 
 </details>
 
-ESPHome reads the passwords and keys from `secrets.yaml`. Open `firmware/secrets.yaml` in any text
-editor (TextEdit, Notepad, nano...) and put your own values between the quotes:
+The last command opens `secrets.yaml`, that's where ESPHome reads the passwords and keys from. Put
+your own values between the quotes and save:
 
 ```yaml
 api_key: "3q2+7wXyZ1aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456=" # random key, HA asks for it
