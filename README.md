@@ -61,7 +61,11 @@ web_username: "admin"             # login for the board's web page
 web_password: "mypassword"
 ```
 
-You can get a random `api_key` from the [ESPHome API page](https://esphome.io/components/api.html).
+To get an `api_key`, open the [ESPHome API page](https://esphome.io/components/api/#configuration-variables),
+go to Configuration Variables and copy the key under "If you need a key, you can use the key below".
+It's a new random one every time the page loads. Paste it between the quotes. The other values are
+just names and passwords you make up.
+
 Don't upload your `secrets.yaml`, it's already in `.gitignore`.
 
 ### Steps
