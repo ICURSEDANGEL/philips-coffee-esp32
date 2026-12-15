@@ -114,7 +114,8 @@ plastic, not your fingers.**
 Opening the machine is at your own risk and will probably void the warranty.
 
 You need a second 8 pin Molex Picoflex ribbon cable (1.27 mm), the same kind as the one between the
-display and the mainboard. The connectors on the board are Molex Picoflex 90325-0008.
+display and the mainboard. The connectors on the board are
+[Molex Picoflex 90325-0008](https://www.molex.com/en-us/products/part-detail/903250008).
 
 Unplug the machine's cable from the mainboard and plug it into CN2 (display side). Then connect CN1 to
 the mainboard with the second cable. The board gets its power from the machine.
