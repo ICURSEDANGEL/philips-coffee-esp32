@@ -51,11 +51,11 @@ Do this first on your PC, before it goes in the machine.
    in Notepad or any code editor and put your own values between the quotes:
 
 ```yaml
-api_key: "3q2+7wXyZ1aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456=" # random key, HA asks for it
+api_key: "PASTE_YOUR_KEY_HERE" # random key, HA asks for it
 ap_ssid: "Philips-Coffee-Setup" # setup hotspot, you can leave the name
-ap_password: "coffee1234" # at least 8 characters
+ap_password: "YOUR_HOTSPOT_PASSWORD" # at least 8 characters
 web_username: "admin" # login for the board's web page
-web_password: "mypassword"
+web_password: "YOUR_WEB_PASSWORD"
 ```
 
    For the `api_key`, copy the random one on the [ESPHome API page](https://esphome.io/components/api/#configuration-variables)
