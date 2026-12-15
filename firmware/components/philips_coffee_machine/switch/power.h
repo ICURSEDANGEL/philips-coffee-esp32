@@ -102,20 +102,16 @@ namespace esphome
                  */
                 void update_state(bool state);
 
-                /**
-                 * @brief Delay before the power-on sequence is sent a second time
-                 * (replicates switching on twice quickly). 0 disables the repeat.
-                 */
+                /// @brief delay before power on is sent again (0 = don't)
                 void set_power_on_repeat_delay(uint32_t time)
                 {
                     power_on_repeat_delay_ = time;
                 }
 
                 /**
-                 * @brief Open a machine-settings mode (machine must be off), like holding a
-                 * button on the panel while off: 4 temperature, 5 water hardness, 6 factory
-                 * reset, 7 beeps, 8 AquaClean reminders, 9 stand-by time.
-                 * Leave it with power off (no change) or Start/Pause (save).
+                 * @brief Open a settings mode, machine must be off.
+                 * 4 temperature, 5 water hardness, 6 factory reset, 7 beeps, 8 AquaClean, 9 standby.
+                 * Power = cancel, Start/Pause = save.
                  */
                 void open_settings(uint8_t mode);
 

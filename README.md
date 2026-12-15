@@ -3,8 +3,7 @@
 ESP32-C3 board for my Philips EP3347 so I can control it from Home Assistant.
 
 The board goes between the display panel and the mainboard and passes everything through, so the
-buttons on the machine still work like normal. From HA I can turn it on and off, pick a drink, set
-strength, cup size and milk, and see which lights are on.
+buttons on the machine still work like normal.
 
 Made and tested on the EP3347 only. Other Philips models might work (the original component has
 codes for the EP2220, EP2235, EP3243 and EP3246). If you get it working on another model, open an
@@ -116,7 +115,7 @@ What the display sends to the mainboard:
 The `philips_coffee_machine` component is based on
 [ESPHome-Philips-Smart-Coffee](https://github.com/TillFleisch/ESPHome-Philips-Smart-Coffee) by Till
 Fleisch. His board uses an ESP8266, which struggled to keep the display on for me, so I made this
-ESP32-C3 board and added the EP3347 and the extra stuff. It keeps its original licence, see
+ESP32-C3 board and added the EP3347 and the extra stuff. It keeps its original license, see
 `firmware/components/philips_coffee_machine/LICENCE`.
 
 ## License

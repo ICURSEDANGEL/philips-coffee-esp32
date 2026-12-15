@@ -268,9 +268,7 @@ namespace esphome
                 }
 #endif
 
-                // Nothing above matched. Never leave an old status showing.
-                // No drink light on and Start blinking: the machine waits for Start
-                // (e.g. the start-up rinse prompt after a cold power-on).
+                // nothing matched: no drink light + Start blinking = waiting for Start (rinse prompt)
                 if (data[3] == led_off && data[4] == led_off && data[5] == led_off && data[6] == led_off &&
                     data[7] == led_off && is_play_pause_blinking)
                 {
