@@ -48,7 +48,17 @@ Parts:
 Do this first, on your desk, before it goes in the machine.
 
 You need [Python 3](https://www.python.org/downloads/). Open a terminal in the repo folder, plug the
-board in with USB-C and follow the steps for your computer:
+board in with USB-C and follow the steps for your computer.
+
+`secrets.yaml` has 5 things to fill in:
+
+| Name | What to put |
+|---|---|
+| `api_key` | a random key, HA asks for it when you add the board. Copy one from the [ESPHome API page](https://esphome.io/components/api.html) or make one with `openssl rand -base64 32` |
+| `ap_ssid` | name of the setup hotspot, you can leave it |
+| `ap_password` | password for that hotspot, at least 8 characters |
+| `web_username` | login for the board's web page |
+| `web_password` | password for the board's web page |
 
 <details>
 <summary>Mac</summary>
