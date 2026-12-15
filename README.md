@@ -120,10 +120,5 @@ Fleisch. I added the EP3347 and the extra stuff. It keeps its original licence, 
 
 ## License
 
-My hardware files and config are [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/):
-build it and change it all you want, but don't sell it. See [LICENSE](LICENSE).
-
-I made this for anyone to use for free. If you see someone selling it (boards, kits, or the files),
-please let me know by opening an issue.
-
-Found a bug or have an idea? Open an issue too.
+[CC BY-NC-SA 4.0](LICENSE). Free for anyone to build and change, just don't sell it. If you see
+someone selling it, please open an issue.
