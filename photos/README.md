@@ -1,4 +1,4 @@
-Photos go here (the main README already links to the first two):
+Photos go here. The main README shows board-top.jpg and installed.jpg.
 
 - board-top.jpg       the bare board, top side
 - board-bottom.jpg    the bare board, bottom side
