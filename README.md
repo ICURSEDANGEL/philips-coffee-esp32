@@ -146,7 +146,7 @@ What the display sends to the mainboard:
 | Power off | `D5 55 00 01 05 01 17 01 00 00 21 0A` |
 | Start / Pause | `D5 55 00 01 05 01 17 00 00 01 25 03` |
 | Espresso | `D5 55 00 01 05 01 17 02 00 00 35 1C` |
-| Americano | `D5 55 00 01 05 01 17 08 00 00 05 2D` |
+| Coffee | `D5 55 00 01 05 01 17 08 00 00 05 2D` |
 | Iced coffee | `D5 55 00 01 05 01 17 20 00 00 1C 26` |
 | Cappuccino | `D5 55 00 01 05 01 17 04 00 00 1D 30` |
 | Latte macchiato | `D5 55 00 01 05 01 17 10 00 00 35 17` |
