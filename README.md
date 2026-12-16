@@ -45,6 +45,19 @@ Parts:
 | 9 | boot button |
 | 7 | spare 3 pin JST XH (3.3V, GPIO7, GND), not used yet. For adding a sensor, button or servo later |
 
+How it works:
+
+- The board sits in the middle of the cable between the display (CN2) and the mainboard (CN1), so the
+  ESP32 sees every message and passes it on.
+- The two lines coming in from the machine go through the SN74LVC2G34 buffer to the ESP32. The two
+  going out have 220R resistors.
+- GPIO10 switches Q1, which turns the TPS22918 off and cuts the display's 5V. Q1 has a pull-down, so
+  the display stays on while the ESP32 boots.
+- D1 and D2 let it run from the machine's 5V or from USB-C without one feeding into the other.
+- The TPS62291 makes the 3.3V for the ESP32.
+
+![Schematic](hardware/schematic.png)
+
 ## Flashing
 
 Do this first on your PC, before it goes in the machine.
@@ -170,9 +183,9 @@ What the display sends to the mainboard:
 
 The `philips_coffee_machine` component is based on
 [ESPHome-Philips-Smart-Coffee](https://github.com/TillFleisch/ESPHome-Philips-Smart-Coffee) by
-[Till Fleisch](https://github.com/TillFleisch). His board uses an ESP8266, which struggled to keep the
-display on for me, so I made this ESP32-C3 board and added the EP3347 and the extra stuff (changes
-made in 2026). It keeps its original license, see
+[Till Fleisch](https://github.com/TillFleisch). The original runs on an ESP8266, which struggled to keep
+the display on for me, so this one uses an ESP32-C3 board. EP3347 support and the extra stuff are
+added on top (changes made in 2026). It keeps its original license, see
 [`LICENCE`](firmware/components/philips_coffee_machine/LICENCE).
 
 ## License
