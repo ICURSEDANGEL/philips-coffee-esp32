@@ -9,7 +9,7 @@ Made and tested on the EP3347 only. Other Philips models might work (the origina
 codes for the EP2220, EP2235, EP3243 and EP3246). If you get it working on another model, open an
 issue and let me know.
 
-![Board](photos/board-top.jpg)
+![Machine](photos/machine.jpg)
 
 ## Features
 
@@ -24,6 +24,8 @@ issue and let me know.
 ## Hardware
 
 Made in EasyEDA. Schematic, Gerbers, BOM and pick and place are in [`hardware/`](hardware).
+
+![Board](photos/board-top.jpg)
 
 Parts:
 
