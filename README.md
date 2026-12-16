@@ -173,9 +173,9 @@ What the display sends to the mainboard:
 - I tried logging every message that goes through and it made the board too slow. The power button
   on the machine stopped working until I took it out.
 - Built with ESPHome 2026.10.2.
-- The YAML is set up for the EP3347. For another model change `model:` in `philips-coffee.yaml`
-  (`EP_2220`, `EP_2235`, `EP_3243` or `EP_3246`). Iced coffee, the panel lights and the machine
-  settings are only set up for the EP3347.
+- For another model, change `model:` in `philips-coffee.yaml` (`EP_2220`, `EP_2235`, `EP_3243` or
+  `EP_3246`). The iced coffee buttons, panel lights and machine settings in the YAML are made for the
+  EP3347 and probably won't work on other models.
 
 ## To do
 
