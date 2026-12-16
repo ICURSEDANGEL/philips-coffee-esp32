@@ -188,9 +188,9 @@ the display on for me, so this one uses an ESP32-C3 board. EP3347 support and th
 added on top (changes made in 2026). It keeps its original license, see
 [`LICENCE`](firmware/components/philips_coffee_machine/LICENCE).
 
+If you like it, [buy me a coffee](https://buymeacoffee.com/bakro).
+
 ## License
 
 [CC BY-NC-SA 4.0](LICENSE). Free for anyone to build and change, just don't sell it. If you see
 someone selling it, please open an issue.
-
-If you like it, [buy me a coffee](https://buymeacoffee.com/bakro).
