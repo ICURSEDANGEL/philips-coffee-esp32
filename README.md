@@ -160,6 +160,8 @@ What the display sends to the mainboard:
 - After turning it on from HA the display can take a few seconds to wake up, that's normal. It
   usually stays dark at first, so the firmware cuts its power for a second with the TPS22918 and
   keeps doing that until the display starts talking.
+- The buttons on the machine only reach the mainboard through the ESP32, so they don't work while
+  it restarts or while an update is uploading.
 - If the board can't connect to your Wi-Fi for 30 s it starts the `Philips-Coffee-Setup` hotspot
   (password is your `ap_password`). Join it from your phone and a setup page opens (or go to
   `192.168.4.1`), there you can pick a new Wi-Fi or upload firmware.
@@ -170,6 +172,10 @@ What the display sends to the mainboard:
   doesn't need HA to work.
 - I tried logging every message that goes through and it made the board too slow. The power button
   on the machine stopped working until I took it out.
+- Built with ESPHome 2026.10.2.
+- The YAML is set up for the EP3347. For another model change `model:` in `philips-coffee.yaml`
+  (`EP_2220`, `EP_2235`, `EP_3243` or `EP_3246`). Iced coffee, the panel lights and the machine
+  settings are only set up for the EP3347.
 
 ## To do
 
