@@ -30,10 +30,10 @@ Made in EasyEDA. Schematic, Gerbers, BOM and pick and place are in [`hardware/`]
 Parts:
 
 - ESP32-C3-WROOM-02
-- SN74LVC2G34 buffer for the two lines coming from the machine
-- TPS22918 + AO3400A to switch the display's 5V (so the ESP can restart the display)
-- TPS62291 for 3.3V
-- 2x 8 pin connectors, CN1 for the mainboard and CN2 for the display
+- SN74LVC2G34 buffer
+- TPS22918 load switch + AO3400A
+- TPS62291 regulator
+- 2x Molex Picoflex 8 pin connectors (CN1, CN2)
 - USB-C for flashing and logs
 
 | GPIO | Use |
@@ -51,8 +51,8 @@ How it works:
   ESP32 sees every message and passes it on.
 - The two lines coming in from the machine go through the SN74LVC2G34 buffer to the ESP32. The two
   going out have 220R resistors.
-- GPIO10 switches Q1, which turns the TPS22918 off and cuts the display's 5V. Q1 has a pull-down, so
-  the display stays on while the ESP32 boots.
+- GPIO10 switches Q1, which turns the TPS22918 off and cuts the display's 5V. That's how the firmware
+  restarts the display. Q1 has a pull-down, so the display stays on while the ESP32 boots.
 - D1 and D2 let it run from the machine's 5V or from USB-C without one feeding into the other.
 - The TPS62291 makes the 3.3V for the ESP32.
 
