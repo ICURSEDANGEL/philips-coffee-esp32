@@ -125,8 +125,8 @@ plastic, not your fingers.**
 Opening the machine is at your own risk and will probably void the warranty.
 
 You need a second [8 pin Molex Picoflex ribbon cable](https://www.molex.com/en-us/products/part-detail/923150820),
-the same kind as the one between the display and the mainboard. Any length works. The connectors on
-the board are Molex Picoflex 90325-0008.
+the same kind as the one between the display and the mainboard. The connectors on the board are
+Molex Picoflex 90325-0008.
 
 Unplug the machine's cable from the mainboard and plug it into CN2 (display side). Then connect CN1 to
 the mainboard with the second cable. The board gets its power from the machine.
@@ -190,9 +190,9 @@ What the display sends to the mainboard:
 The `philips_coffee_machine` component is based on
 [ESPHome-Philips-Smart-Coffee](https://github.com/TillFleisch/ESPHome-Philips-Smart-Coffee) by
 [Till Fleisch](https://github.com/TillFleisch). The original runs on an ESP8266, which struggled to keep
-the display on for me, so this one uses an ESP32-C3 board. EP3347 support and the extra stuff are
-added on top (changes made in 2026). It keeps its original license, see
-[`LICENCE`](firmware/components/philips_coffee_machine/LICENCE).
+the display on for me, so this one uses an ESP32-C3 board. EP3347 support and the extra stuff were
+added in 2026. It keeps its original license, see
+[`LICENCE`](firmware/components/philips_coffee_machine/LICENCE). Thanks to Till and everyone who worked on the original.
 
 If you like it, [buy me a coffee](https://buymeacoffee.com/bakro).
 
