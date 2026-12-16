@@ -1,6 +1,6 @@
 # Philips EP3347 smart coffee: ESP32-C3 board that sits between the display and the mainboard
 #
-# Pin map (see hardware/schematic.pdf):
+# Pin map (schematic is in hardware/):
 #   GPIO5  <- mainboard TX (via SN74LVC2G34 buffer)     GPIO6 -> mainboard RX (220R)
 #   GPIO3  <- display TX   (via SN74LVC2G34 buffer)     GPIO4 -> display RX   (220R)
 #   GPIO10 -> Q1/TPS22918 display power  (HIGH = display OFF)
